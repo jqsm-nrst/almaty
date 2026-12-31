@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Окна зимнего Алматы</title>
+<meta name="claude:search" content="Новогодняя интерактивная открытка: зимний Алматы с горами, телебашней и пионами. Нажимаешь на окна, в них загорается свет и появляются короткие пожелания на русском, казахском и китайском, а внизу распускаются пионы. Нажатие на солнце или луну меняет пастельно-розовый день на синюю ночь.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+<style>
+:root{--sky1:#f6c3d0;--sky2:#fdeadf;--ink:#5a2442;--ink2:#7a3f5e;--hill:#dcbfdc;--bld:#e79db1;--house:#bcd3a2;--far:#eebccb;--tow:#a987b8;--tow2:#8f6ba1;--off:#a0647f;--lit:#ffe9a8;--glow:#fff3c4;--cab:#d9688a;--fr:#fff7f4;--mt:#cdb6dc;--tree:#8fae7c;--go:.75;}
+:root.night{--sky1:#173346;--sky2:#2f5d74;--ink:#fffaf8;--ink2:#c3d6dc;--hill:#35596c;--bld:#17303f;--house:#234453;--far:#1d3b4b;--tow:#dfe9ea;--tow2:#f7f8f5;--off:#3a6074;--lit:#f6bd62;--glow:#f2b45a;--cab:#c8493d;--fr:#17303f;--mt:#4b7488;--tree:#122a37;--go:.3;}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--sky1);color:var(--ink);font:500 28px/1.25 Caveat,"Segoe Script","Kaiti SC","PingFang SC","Noto Sans SC","Noto Sans CJK SC",cursive;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{position:relative;height:100%;overflow:hidden}
+#city{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+header{position:relative;z-index:2;text-align:center;padding:max(24px,4vh) 24px 0;max-width:520px;margin:auto;pointer-events:none}
+h1{margin:0;font-size:clamp(38px,6.5vh,52px);line-height:1.05;font-weight:700}
+#wish{margin:12px 0 0;min-height:2.5em;text-wrap:balance}
+#count{margin:0;font-size:21px;color:var(--ink2)}
+.w{cursor:pointer;outline:none}
+.w rect.p{fill:var(--off);transition:fill .5s}
+.w .glow{fill:var(--glow);opacity:0;transition:opacity .6s}
+.w.on rect.p{fill:var(--lit)}
+.w.on .glow{opacity:var(--go)}
+.w:focus-visible rect.p{stroke:var(--ink);stroke-width:3}
+body,#city path,#city rect,#city stop{transition:fill .9s,stroke .9s,stop-color .9s,background-color .9s,color .9s}
+#sun{cursor:pointer;outline:none}#sun .d,#sun .n,#stars{transition:opacity .9s}#sun .n,#stars,.night #sun .d{opacity:0}.night #sun .n,.night #stars{opacity:1}#sun:focus-visible .hit{stroke:var(--ink);stroke-width:2}
+.lamp{fill:var(--cab);transition:fill .6s}
+.all .lamp{fill:#ffb52e}
+.pe{transform-box:fill-box;transform-origin:50% 60%;transform:scale(.34);transition:transform .9s cubic-bezier(.2,1.3,.4,1)}
+.pe.on{transform:scale(1)}
+.it{opacity:0;transition:opacity .5s .15s}.w.on .it{opacity:1}
+.f{animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-60px)}to{transform:translate(24px,900px)}}
+</style>
+<main id="main">
+<header>
+<h1>Жаңа жылың құтты болсын!</h1>
+<p id="wish" aria-live="polite">Открывай окна. А ещё нажми на солнце</p>
+<p id="count">Горит 0 из 9</p>
+</header>
+<svg id="city" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet" aria-label="Ночной зимний Алматы">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
+<rect x="-1500" y="0" width="3400" height="800" fill="url(#sky)"/>
+<g id="stars" fill="#fffaf0"><circle cx="-560" cy="20" r="1.0"/><circle cx="-387" cy="81" r="1.5"/><circle cx="-214" cy="142" r="2.0"/><circle cx="-41" cy="203" r="1.0"/><circle cx="132" cy="264" r="1.5"/><circle cx="305" cy="75" r="2.0"/><circle cx="478" cy="136" r="1.0"/><circle cx="651" cy="197" r="1.5"/><circle cx="824" cy="258" r="2.0"/><circle cx="-503" cy="69" r="1.0"/><circle cx="-330" cy="130" r="1.5"/><circle cx="-157" cy="191" r="2.0"/><circle cx="16" cy="252" r="1.0"/><circle cx="189" cy="63" r="1.5"/><circle cx="362" cy="124" r="2.0"/><circle cx="535" cy="185" r="1.0"/><circle cx="708" cy="246" r="1.5"/><circle cx="881" cy="57" r="2.0"/><circle cx="-446" cy="118" r="1.0"/><circle cx="-273" cy="179" r="1.5"/><circle cx="-100" cy="240" r="2.0"/><circle cx="73" cy="51" r="1.0"/><circle cx="246" cy="112" r="1.5"/><circle cx="419" cy="173" r="2.0"/><circle cx="592" cy="234" r="1.0"/><circle cx="765" cy="45" r="1.5"/><circle cx="938" cy="106" r="2.0"/><circle cx="-389" cy="167" r="1.0"/><circle cx="-216" cy="228" r="1.5"/><circle cx="-43" cy="39" r="2.0"/><circle cx="130" cy="100" r="1.0"/><circle cx="303" cy="161" r="1.5"/><circle cx="476" cy="222" r="2.0"/><circle cx="649" cy="33" r="1.0"/><circle cx="822" cy="94" r="1.5"/><circle cx="-505" cy="155" r="2.0"/><circle cx="-332" cy="216" r="1.0"/><circle cx="-159" cy="27" r="1.5"/><circle cx="14" cy="88" r="2.0"/><circle cx="187" cy="149" r="1.0"/><circle cx="360" cy="210" r="1.5"/><circle cx="533" cy="21" r="2.0"/><circle cx="706" cy="82" r="1.0"/><circle cx="879" cy="143" r="1.5"/></g>
+
+<path d="M-1500 420 L-1200 330 L-960 430 L-700 310 L-480 420 L-260 320 L-110 410 L20 335 L110 400 L205 300 L262 352 L322 312 L430 410 L560 325 L760 430 L980 315 L1200 420 L1500 330 L1900 430 V800 H-1500 Z" fill="var(--mt)"/>
+<path d="M205 300 L166 343 L190 334 L206 352 L222 332 L243 335 Z M322 312 L292 332 L314 329 L326 344 L352 340 Z M20 335 L-22 359 L8 354 L24 368 L52 358 Z M-260 320 L-318 346 L-272 340 L-250 356 L-214 351 Z M560 325 L512 356 L548 348 L566 364 L616 355 Z M-700 310 L-752 334 L-710 330 L-690 346 L-642 336 Z M980 315 L922 345 L968 336 L988 352 L1036 341 Z" fill="#ffffff"/>
+<path d="M-1500 540 C-1000 460 -500 540 -120 500 C-40 480 30 412 78 410 C140 412 190 490 280 510 C600 560 1200 470 1900 540 V800 H-1500 Z" fill="var(--hill)"/>
+<path d="M69 414 L75 340 H81 L87 414 Z" fill="var(--tow)"/><path d="M66 332 H90 L85 346 H71 Z" fill="var(--tow2)"/><path d="M78 332 V272" stroke="var(--tow2)" stroke-width="3"/>
+<circle class="lamp" cx="78" cy="271" r="4"/><circle class="lamp" cx="78" cy="300" r="3"/>
+<path d="M84 412 L330 504" stroke="var(--tow2)" stroke-width="1.5"/>
+<g fill="var(--cab)"><rect x="150" y="446" width="20" height="14" rx="4"/><rect x="238" y="479" width="20" height="14" rx="4"/></g>
+<path d="M160 440 V446 M248 473 V479" stroke="var(--tow2)" stroke-width="1.5"/>
+<g id="far"></g>
+<g fill="var(--bld)"><rect x="8" y="532" width="122" height="220"/><rect x="270" y="512" width="122" height="240"/></g>
+<g fill="#fffaf8"><rect x="2" y="524" width="134" height="11" rx="5"/><rect x="264" y="504" width="134" height="11" rx="5"/></g>
+<path d="M146 750 V646 L200 594 L254 646 V750 Z" fill="var(--house)"/>
+<path d="M134 654 L200 588 L266 654 L256 660 L200 606 L144 660 Z" fill="#fffaf8"/>
+<g id="wins"></g>
+<path d="M-1500 742 C-900 700 -400 760 0 738 C130 730 260 752 400 736 C900 706 1400 760 1900 730 V1400 H-1500 Z" fill="#fffaf8"/>
+<path d="M134 766 L146 716 L158 766 Z M246 770 L260 712 L274 770 Z" fill="var(--tree)"/>
+<path d="M146 716 L141 737 L146 733 L151 737 Z M260 712 L254 736 L260 732 L266 736 Z" fill="#fffaf8"/>
+<g id="sun" role="button" tabindex="0" aria-label="Сменить день и ночь" transform="translate(362 268)"><circle class="hit" r="34" fill="transparent"/><g class="d"><circle r="19" fill="#ffd67a"/><g stroke="#ffd67a" stroke-width="4" stroke-linecap="round"><path d="M0 -25V-31" transform="rotate(0)"/><path d="M0 -25V-31" transform="rotate(45)"/><path d="M0 -25V-31" transform="rotate(90)"/><path d="M0 -25V-31" transform="rotate(135)"/><path d="M0 -25V-31" transform="rotate(180)"/><path d="M0 -25V-31" transform="rotate(225)"/><path d="M0 -25V-31" transform="rotate(270)"/><path d="M0 -25V-31" transform="rotate(315)"/></g></g><g class="n"><circle r="20" fill="#f3ecd2"/><g fill="#ddd3b2"><circle cx="-7" cy="-5" r="4"/><circle cx="6" cy="5" r="5"/><circle cx="7" cy="-9" r="2.5"/></g></g></g>
+<g id="peonies"></g>
+<g id="snow" pointer-events="none"></g>
+</svg>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const wishes=[
+"Пусть Алматы встречает тебя ясными горами",
+"Жақындарың аман-есен болсын",
+"Езуіңнен күлкі кетпесін",
+"Сладкий подарок",
+"Пусть ученики перестанут путать тоны. Ну хотя бы третий со вторым",
+"Пусть все тетради проверятся сами",
+"桃李满天下",
+"Эти пионы не завянут",
+"Пусть дома всегда будет тепло"];
+const items={
+4:`<path d="M12 34 L8 46 M30 34 L34 46" stroke="#b97f48" stroke-width="2.5"/><rect x="3" y="8" width="36" height="27" rx="2" fill="#b97f48"/><rect x="6" y="11" width="30" height="21" fill="#3f6b57"/><path d="M9 19 H14 M16.500 23 L20.500 17 M22.500 18 L25 23 L27.500 18 M30 17 L33.500 23" stroke="#fffaf0" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+6:`<path d="M21 2 V9 M21 33 V44 M18 35 V42 M24 35 V42" stroke="#d99a2b" stroke-width="1.8"/><ellipse cx="21" cy="21" rx="14" ry="11.500" fill="#d8433b"/><path d="M21 9.500 V32.500 M14 11 Q8 21 14 31 M28 11 Q34 21 28 31" stroke="#a92d2a" stroke-width="1.300" fill="none"/><rect x="15" y="7.500" width="12" height="4" rx="1.500" fill="#e8b040"/><rect x="15" y="30.500" width="12" height="4" rx="1.500" fill="#e8b040"/>`,
+1:`<path d="M12 25 L21 46 L30 25 Z" fill="#d9a066"/><path d="M15 32 L25 37 M27 32 L17 37" stroke="#b97f48" stroke-width="1.5"/><circle cx="21" cy="17" r="11" fill="#b5d08c"/><path d="M10 20 Q12 28 16 24 Q20 30 24 24 Q29 28 32 20 Z" fill="#b5d08c"/><g fill="#6f8f4e"><circle cx="17" cy="13" r="1.8"/><circle cx="25" cy="16" r="1.8"/><circle cx="20" cy="20" r="1.6"/></g>`,
+3:`<g transform="rotate(-12 21 24)"><rect x="8" y="8" width="12" height="32" rx="3" fill="#7a4a35"/><rect x="22" y="8" width="12" height="32" rx="3" fill="#7a4a35"/><rect x="10.500" y="11" width="3" height="24" rx="1.500" fill="#a06d52"/><rect x="24.500" y="11" width="3" height="24" rx="1.500" fill="#a06d52"/><path d="M5 26 L10 23 L15 26 L21 23 L27 26 L32 23 L37 26 V44 H5 Z" fill="#f0a3b7"/></g>`,
+7:`<path d="M21 26 V38" stroke="#7d9c68" stroke-width="2.5"/><path d="M14 33 H28 L26 46 H16 Z" fill="#cdb6dc"/><g transform="translate(21 17) scale(.46)">PEONY</g>`};
+const bloom=()=>{const ring=(n,d,rx,ry,c,o)=>Array.from({length:n},(_,i)=>`<ellipse cx="0" cy="${-d}" rx="${rx}" ry="${ry}" fill="${c}" transform="rotate(${i*360/n+o})"/>`).join('');
+return ring(8,15,10,13,'#ee9ab2',0)+ring(8,11,9,11,'#f6b9ca',22)+ring(6,7,7,9,'#fbd3dd',10)+ring(5,4,5,6,'#e9829f',30)+'<circle r="3.500" fill="#ffe2a0"/>'};
+const pos=[[20,552],[76,552],[20,632],[76,632],[282,532],[338,532],[282,612],[338,612],[179,664]];
+$('wins').innerHTML=pos.map(([x,y],i)=>`<g class="w" data-i="${i}" role="button" tabindex="0" aria-label="Окно ${i+1}"><rect class="glow" x="${x-7}" y="${y-7}" width="56" height="62" rx="12"/><rect class="p" x="${x}" y="${y}" width="42" height="48" rx="3"/><path d="M${x+21} ${y}V${y+48}M${x} ${y+23}H${x+42}" stroke="var(--fr)" stroke-width="3"/><g class="it" transform="translate(${x} ${y})">${(items[i]||'').replace('PEONY',bloom())}</g><rect x="${x-4}" y="${y+47}" width="50" height="6" rx="3" fill="#fffaf8"/></g>`).join('');
+const spots=[[24,752],[66,774],[108,754],[152,782],[200,762],[246,784],[290,758],[334,778],[376,752]];
+$('peonies').innerHTML=spots.map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0 6 Q-2 30 0 60" stroke="#8fae7c" stroke-width="4" fill="none"/><path d="M0 34 Q-22 26 -26 12 Q-6 12 0 34 M0 40 Q20 34 26 20 Q6 20 0 40" fill="#9dbb88"/><g class="pe">${bloom()}</g></g>`).join('');
+// дома по краям, видны на широком экране
+let far='';
+for(let k=0;k<9;k++)for(const s of[-1,1]){const h=130+(k*53)%110,x=s<0?-130-k*140:410+k*140;far+=`<rect x="${x}" y="${750-h}" width="112" height="${h}" fill="var(--far)"/><rect x="${x-5}" y="${743-h}" width="122" height="10" rx="5" fill="#fffaf8"/>`}
+$('far').innerHTML=far;
+let snow='';
+for(let i=0;i<90;i++){const x=-500+(i*197)%1400,d=9+(i*7)%11;snow+=`<ellipse class="f" cx="${x}" cy="0" rx="${i%3?2+i%3*.6:5}" ry="${i%3?2+i%3*.6:3}" fill="${i%3?'#ffffff':'#ec93ad'}" style="animation-duration:${d}s;animation-delay:-${(i*1.7)%d}s"/>`}
+$('snow').innerHTML=snow;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.f').forEach((c,i)=>c.setAttribute('cy',(i*131)%720));
+const lit=new Set(),root=document.documentElement;
+const mode=n=>{root.classList.toggle('night',n);document.body.style.colorScheme=n?'dark':'light';if(!lit.size)$('wish').textContent='Открывай окна. А ещё нажми на '+(n?'луну':'солнце')};
+const hr=new Date().getHours();mode(hr<8||hr>=18);
+const flip=()=>mode(!root.classList.contains('night'));
+$('sun').addEventListener('click',flip);
+$('sun').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+const open=g=>{
+  const i=+g.dataset.i;g.classList.add('on');lit.add(i);
+  document.querySelectorAll('.pe').forEach((p,k)=>p.classList.toggle('on',k<lit.size));
+  $('wish').textContent=wishes[i];$('wish').lang=i===6?'zh-Hans':i>0&&i<3?'kk':'ru';
+  const all=lit.size===9;
+  $('count').textContent=all?'Все пионы распустились!':`Горит ${lit.size} из 9`;
+  $('main').classList.toggle('all',all);
+};
+$('wins').addEventListener('click',e=>{const g=e.target.closest('.w');if(g)open(g)});
+$('wins').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e.target.closest('.w'))}});
+}
+</script>
+</body>
+</html>
